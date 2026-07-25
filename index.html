@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Halo Garden Cafe — A Green Sanctuary in Mangaluru</title>
+<meta name="description" content="Halo Garden Cafe in Mangaluru: handcrafted specialty coffee, gourmet continental cuisine and refreshing mocktails served beneath garden foliage and warm ambient light." />
+
+<!-- Google Fonts: Cormorant Garamond (display) + Plus Jakarta Sans (body/UI) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   HALO GARDEN CAFE  —  Design tokens
+   ============================================================ */
+:root{
+  --forest:#1E3A2B;
+  --forest-deep:#14261C;
+  --gold:#E6A855;
+  --gold-soft:#F0CB93;
+  --terracotta:#C86D51;
+  --cream:#FBF9F5;
+  --white:#FFFFFF;
+  --ink:#1A201C;
+  --muted:#5C6560;
+  --line:rgba(30,58,43,.12);
+  --line-soft:rgba(30,58,43,.08);
+
+  --shadow-sm:0 2px 10px rgba(20,32,25,.06);
+  --shadow-md:0 14px 40px -18px rgba(20,32,25,.28);
+  --shadow-lg:0 30px 70px -30px rgba(20,32,25,.40);
+
+  --radius:18px;
+  --radius-lg:26px;
+  --maxw:1200px;
+  --gutter:clamp(20px,5vw,64px);
+
+  --ff-display:"Cormorant Garamond",Georgia,serif;
+  --ff-body:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+
+  --ann-h:40px;
+  --nav-h:74px;
+}
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+body{
+  margin:0;
+  font-family:var(--ff-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4{margin:0;font-family:var(--ff-display);font-weight:600;line-height:1.05;color:var(--forest);letter-spacing:-.01em;}
+p{margin:0;}
+
+:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px;border-radius:6px;}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);}
+
+/* eyebrow / section labels */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-body);font-size:12px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);
+  margin:0 0 18px;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--gold);display:inline-block;}
+.eyebrow.center{justify-content:center;}
+.eyebrow.center::after{content:"";width:26px;height:1.5px;background:var(--gold);display:inline-block;}
+
+.section{padding-block:clamp(64px,9vw,116px);}
+.section-head{max-width:640px;margin:0 auto clamp(40px,5vw,60px);text-align:center;}
+.section-head h2{font-size:clamp(2.2rem,5.4vw,3.5rem);}
+.section-head p{color:var(--muted);margin-top:16px;font-size:1.05rem;}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--ff-body);font-weight:600;font-size:.98rem;letter-spacing:.01em;
+  padding:14px 26px;border-radius:100px;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease;
+  white-space:nowrap;line-height:1;
+}
+.btn svg{width:18px;height:18px;}
+.btn-primary{background:var(--gold);color:var(--forest-deep);box-shadow:0 10px 24px -10px rgba(230,168,85,.75);}
+.btn-primary:hover{background:var(--gold-soft);transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(230,168,85,.85);}
+.btn-ghost{background:transparent;color:var(--forest);border:1.5px solid var(--line);}
+.btn-ghost:hover{background:var(--white);border-color:var(--forest);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.btn-solid{background:var(--forest);color:var(--white);}
+.btn-solid:hover{background:var(--forest-deep);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn-lg{padding:17px 32px;font-size:1.02rem;}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none;}}
+
+/* ============================================================
+   Announcement bar
+   ============================================================ */
+.announce{
+  background:var(--forest-deep);color:var(--cream);
+  font-size:.82rem;letter-spacing:.02em;
+  height:var(--ann-h);display:flex;align-items:center;
+}
+.announce .wrap{display:flex;align-items:center;justify-content:center;gap:22px;width:100%;flex-wrap:wrap;}
+.announce .status{display:inline-flex;align-items:center;gap:9px;}
+.dot{width:8px;height:8px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 0 rgba(123,216,143,.7);animation:pulse 2.4s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(123,216,143,.55);}70%{box-shadow:0 0 0 7px rgba(123,216,143,0);}100%{box-shadow:0 0 0 0 rgba(123,216,143,0);}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none;}}
+.announce .hours b{color:var(--gold-soft);font-weight:600;}
+.announce .sep{opacity:.35;}
+.announce a.tel{color:var(--cream);font-weight:600;display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid transparent;transition:border-color .2s;}
+.announce a.tel:hover{border-color:var(--gold);}
+.announce a.tel svg{width:14px;height:14px;}
+@media (max-width:560px){.announce{font-size:.76rem;}.announce .sep{display:none;}}
+
+/* ============================================================
+   Header / Nav  (glassmorphism)
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  background:rgba(251,249,245,.72);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border-bottom:1px solid transparent;
+  transition:background .35s ease,box-shadow .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease;
+}
+.site-header.scrolled{
+  background:rgba(251,249,245,.85);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 6px 30px -18px rgba(20,32,25,.4);
+  border-bottom-color:var(--line-soft);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px;}
+
+.brand{display:inline-flex;align-items:center;gap:11px;}
+.brand .mark{
+  width:40px;height:40px;border-radius:12px;flex:none;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,#2c5240,var(--forest));
+  box-shadow:0 6px 16px -8px rgba(30,58,43,.7), inset 0 0 0 1px rgba(230,168,85,.35);
+  position:relative;
+}
+.brand .mark::after{ /* halo ring */
+  content:"";position:absolute;inset:-4px;border-radius:16px;
+  border:1px solid rgba(230,168,85,.45);opacity:.7;
+}
+.brand .mark svg{width:22px;height:22px;}
+.brand .name{display:flex;flex-direction:column;line-height:1;}
+.brand .name b{font-family:var(--ff-display);font-weight:600;font-size:1.35rem;color:var(--forest);letter-spacing:.005em;}
+.brand .name span{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin-top:3px;}
+
+.nav-links{display:none;align-items:center;gap:6px;}
+.nav-links a{
+  font-size:.92rem;font-weight:500;color:var(--ink);
+  padding:9px 14px;border-radius:100px;position:relative;transition:color .2s,background .2s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:5px;height:1.5px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s ease;
+}
+.nav-links a:hover{color:var(--forest);}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+.header-cta{display:none;}
+
+.nav-toggle{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--white);box-shadow:var(--shadow-sm);border:1px solid var(--line-soft);
+}
+.nav-toggle span{display:block;width:19px;height:2px;background:var(--forest);border-radius:2px;position:relative;transition:.3s;}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:19px;height:2px;background:var(--forest);border-radius:2px;transition:.3s;}
+.nav-toggle span::before{top:-6px;}
+.nav-toggle span::after{top:6px;}
+body.menu-open .nav-toggle span{background:transparent;}
+body.menu-open .nav-toggle span::before{top:0;transform:rotate(45deg);}
+body.menu-open .nav-toggle span::after{top:0;transform:rotate(-45deg);}
+
+/* mobile menu drawer */
+.mobile-menu{
+  position:fixed;inset:0;z-index:55;
+  background:rgba(20,32,25,.5);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+}
+.mobile-menu .panel{
+  position:absolute;top:0;right:0;height:100%;width:min(84vw,340px);
+  background:var(--cream);box-shadow:var(--shadow-lg);
+  padding:calc(var(--nav-h) + 20px) 30px 40px;
+  transform:translateX(100%);transition:transform .38s cubic-bezier(.6,.05,.2,1);
+  display:flex;flex-direction:column;gap:6px;
+}
+body.menu-open .mobile-menu{opacity:1;visibility:visible;}
+body.menu-open .mobile-menu .panel{transform:translateX(0);}
+.mobile-menu a{padding:15px 8px;font-size:1.05rem;font-weight:500;color:var(--forest);border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;}
+.mobile-menu a span{color:var(--gold);}
+.mobile-menu .btn{margin-top:22px;}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;overflow:hidden;padding-block:clamp(48px,7vw,96px);}
+.hero::before{ /* ambient halo glow — the signature */
+  content:"";position:absolute;z-index:0;
+  width:900px;height:900px;top:-360px;right:-260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,168,85,.30),rgba(230,168,85,.10) 42%,transparent 66%);
+  filter:blur(6px);
+  animation:halofloat 14s ease-in-out infinite alternate;
+}
+.hero::after{
+  content:"";position:absolute;z-index:0;
+  width:520px;height:520px;bottom:-260px;left:-200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,58,43,.10),transparent 68%);
+}
+@keyframes halofloat{from{transform:translateY(0) scale(1);}to{transform:translateY(26px) scale(1.05);}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none;}}
+
+.hero .wrap{position:relative;z-index:1;display:grid;gap:clamp(36px,6vw,60px);align-items:center;}
+@media (min-width:940px){.hero .wrap{grid-template-columns:1.05fr .95fr;}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--white);border:1px solid var(--line-soft);
+  padding:8px 16px 8px 10px;border-radius:100px;box-shadow:var(--shadow-sm);
+  font-size:.8rem;font-weight:600;color:var(--forest);margin-bottom:24px;
+}
+.hero-badge i{width:24px;height:24px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;}
+.hero-badge i svg{width:13px;height:13px;}
+.hero h1{
+  font-size:clamp(2.6rem,6.6vw,4.6rem);font-weight:600;line-height:1.03;
+  letter-spacing:-.02em;color:var(--forest);
+}
+.hero h1 .accent{font-style:italic;color:var(--terracotta);font-weight:500;}
+.hero .lede{color:var(--muted);font-size:clamp(1.02rem,2vw,1.18rem);max-width:44ch;margin-top:22px;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:38px;padding-top:30px;border-top:1px solid var(--line);}
+.hero-meta .stat b{font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--forest);display:block;line-height:1;}
+.hero-meta .stat span{font-size:.82rem;color:var(--muted);margin-top:5px;display:block;}
+
+/* hero visual */
+.hero-visual{position:relative;}
+.hero-frame{
+  border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);
+  position:relative;aspect-ratio:4/4.6;background:var(--forest-deep);
+}
+.hero-frame svg,.hero-frame img{width:100%;height:100%;object-fit:cover;}
+.hero-float{
+  position:absolute;background:var(--white);border-radius:16px;
+  box-shadow:var(--shadow-md);padding:14px 18px;display:flex;align-items:center;gap:12px;
+}
+.hero-float.a{left:-14px;bottom:56px;}
+.hero-float.b{right:-10px;top:40px;}
+.hero-float .ic{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(230,168,85,.16);}
+.hero-float .ic svg{width:20px;height:20px;}
+.hero-float small{display:block;font-size:.72rem;color:var(--muted);}
+.hero-float b{font-size:.92rem;color:var(--forest);font-family:var(--ff-body);font-weight:700;}
+@media (max-width:520px){.hero-float.a{left:8px;}.hero-float.b{right:8px;}}
+@media (max-width:380px){.hero-float{display:none;}}
+
+/* ============================================================
+   Trust indicator bar
+   ============================================================ */
+.trust{background:var(--forest);color:var(--cream);}
+.trust .grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+@media (min-width:820px){.trust .grid{grid-template-columns:repeat(4,1fr);}}
+.trust .cell{
+  padding:34px 24px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  position:relative;
+}
+.trust .cell + .cell::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:rgba(230,168,85,.22);}
+@media (max-width:819px){.trust .cell:nth-child(odd)::before{content:none;}.trust .cell:nth-child(3)::after,.trust .cell:nth-child(4)::after{content:"";position:absolute;top:0;left:22%;right:22%;height:1px;background:rgba(230,168,85,.22);}}
+.trust .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(230,168,85,.14);border:1px solid rgba(230,168,85,.28);}
+.trust .ic svg{width:26px;height:26px;stroke:var(--gold);}
+.trust h4{color:var(--cream);font-size:1.35rem;font-weight:600;}
+.trust p{font-size:.85rem;color:rgba(251,249,245,.66);max-width:20ch;}
+
+/* ============================================================
+   Menu section
+   ============================================================ */
+.menu{background:var(--cream);}
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin-bottom:44px;
+}
+.tab{
+  padding:11px 22px;border-radius:100px;font-weight:600;font-size:.92rem;color:var(--muted);
+  background:var(--white);border:1px solid var(--line-soft);transition:all .25s ease;
+}
+.tab:hover{color:var(--forest);border-color:var(--line);}
+.tab[aria-selected="true"]{background:var(--forest);color:var(--white);border-color:var(--forest);box-shadow:var(--shadow-sm);}
+
+.menu-panel{display:none;}
+.menu-panel.active{display:block;animation:fadeup .5s ease both;}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.menu-panel.active{animation:none;}}
+
+.menu-grid{display:grid;gap:16px;grid-template-columns:1fr;}
+@media (min-width:680px){.menu-grid{grid-template-columns:1fr 1fr;gap:18px 40px;}}
+
+.menu-item{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px;border-radius:16px;background:var(--white);
+  border:1px solid var(--line-soft);box-shadow:var(--shadow-sm);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.menu-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+@media (prefers-reduced-motion:reduce){.menu-item:hover{transform:none;}}
+.menu-item .thumb{width:56px;height:56px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(200,109,81,.1);}
+.menu-item .thumb svg{width:28px;height:28px;}
+.menu-item .body{flex:1;min-width:0;}
+.menu-item .row{display:flex;align-items:baseline;gap:10px;justify-content:space-between;}
+.menu-item .row h4{font-size:1.32rem;font-weight:600;}
+.menu-item .dots{flex:1;border-bottom:1.5px dotted var(--line);margin:0 4px 4px;min-width:16px;}
+.menu-item .price{font-family:var(--ff-body);font-weight:700;color:var(--terracotta);font-size:1rem;white-space:nowrap;}
+.menu-item p{font-size:.88rem;color:var(--muted);margin-top:4px;}
+.menu-item .tag{display:inline-block;margin-top:8px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(230,168,85,.12);padding:3px 9px;border-radius:100px;}
+.menu-note{text-align:center;margin-top:36px;color:var(--muted);font-size:.9rem;}
+.menu-note b{color:var(--forest);}
+
+/* ============================================================
+   Story / About
+   ============================================================ */
+.story{background:var(--white);}
+.story .wrap{display:grid;gap:clamp(40px,6vw,72px);align-items:center;}
+@media (min-width:900px){.story .wrap{grid-template-columns:.9fr 1.1fr;}}
+.story-visual{position:relative;}
+.story-frame{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:5/6;background:var(--forest-deep);}
+.story-frame svg,.story-frame img{width:100%;height:100%;object-fit:cover;}
+.story-stamp{
+  position:absolute;right:-18px;bottom:-18px;
+  width:132px;height:132px;border-radius:50%;
+  background:var(--gold);color:var(--forest-deep);
+  display:grid;place-items:center;text-align:center;box-shadow:var(--shadow-md);
+  font-family:var(--ff-display);
+}
+.story-stamp b{display:block;font-size:2.1rem;line-height:1;font-weight:700;}
+.story-stamp span{font-size:.62rem;font-family:var(--ff-body);font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;display:block;}
+@media (max-width:380px){.story-stamp{width:104px;height:104px;right:6px;bottom:-14px;}.story-stamp b{font-size:1.6rem;}}
+
+.story h2{font-size:clamp(2.1rem,5vw,3.3rem);}
+.story .lede{font-family:var(--ff-display);font-style:italic;font-size:1.4rem;color:var(--terracotta);margin:20px 0 22px;line-height:1.35;}
+.story p{color:var(--muted);margin-bottom:16px;}
+.story-values{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+.story-values li{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--forest);background:var(--cream);padding:9px 16px;border-radius:100px;border:1px solid var(--line-soft);}
+.story-values svg{width:16px;height:16px;stroke:var(--gold);}
+
+/* ============================================================
+   Gallery
+   ============================================================ */
+.gallery{background:var(--cream);}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (min-width:760px){.gallery-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:200px;gap:16px;}}
+.g-card{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);background:var(--forest-deep);aspect-ratio:1/1;
+}
+@media (min-width:760px){
+  .g-card{aspect-ratio:auto;}
+  .g-card.tall{grid-row:span 2;}
+  .g-card.wide{grid-column:span 2;}
+}
+.g-card svg,.g-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1);}
+.g-card:hover svg,.g-card:hover img{transform:scale(1.08);}
+@media (prefers-reduced-motion:reduce){.g-card:hover svg,.g-card:hover img{transform:none;}}
+.g-card figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:26px 18px 14px;color:var(--cream);
+  font-size:.82rem;font-weight:600;letter-spacing:.02em;
+  background:linear-gradient(to top,rgba(20,32,25,.78),transparent);
+  display:flex;align-items:center;gap:7px;
+  transform:translateY(6px);opacity:.92;transition:transform .4s,opacity .4s;
+}
+.g-card:hover figcaption{transform:translateY(0);opacity:1;}
+.g-card figcaption svg{width:15px;height:15px;flex:none;}
+.gallery-tag{text-align:center;margin-top:30px;font-size:.82rem;color:var(--muted);}
+
+/* ============================================================
+   Reviews
+   ============================================================ */
+.reviews{background:var(--forest);color:var(--cream);position:relative;overflow:hidden;}
+.reviews::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;top:-300px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(230,168,85,.16),transparent 66%);}
+.reviews .section-head h2{color:var(--cream);}
+.reviews .section-head p{color:rgba(251,249,245,.7);}
+.reviews .eyebrow{color:var(--gold);}
+.reviews .eyebrow::before,.reviews .eyebrow.center::after{background:var(--gold);}
+.reviews .wrap{position:relative;z-index:1;}
+.review-grid{display:grid;gap:20px;grid-template-columns:1fr;}
+@media (min-width:720px){.review-grid{grid-template-columns:1fr 1fr;}}
+@media (min-width:1020px){.review-grid{grid-template-columns:repeat(3,1fr);}}
+.review-card{
+  background:rgba(251,249,245,.05);border:1px solid rgba(230,168,85,.22);
+  border-radius:var(--radius);padding:28px 26px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;gap:16px;
+}
+.stars{display:flex;gap:3px;}
+.stars svg{width:18px;height:18px;fill:var(--gold);}
+.review-card blockquote{margin:0;font-family:var(--ff-display);font-size:1.28rem;line-height:1.42;color:var(--cream);font-style:italic;}
+.review-card .who{display:flex;align-items:center;gap:12px;margin-top:auto;}
+.review-card .av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--ff-display);font-weight:700;font-size:1.15rem;color:var(--forest-deep);background:var(--gold);}
+.review-card .who b{font-family:var(--ff-body);font-weight:700;font-size:.95rem;color:var(--cream);display:block;}
+.review-card .who span{font-size:.78rem;color:rgba(251,249,245,.6);}
+.review-disclaimer{
+  text-align:center;margin-top:34px;font-size:.78rem;color:rgba(251,249,245,.55);
+  display:inline-flex;gap:8px;align-items:center;justify-content:center;width:100%;
+}
+
+/* ============================================================
+   FAQ accordion
+   ============================================================ */
+.faq{background:var(--white);}
+.faq .wrap{display:grid;gap:clamp(30px,5vw,60px);align-items:start;}
+@media (min-width:900px){.faq .wrap{grid-template-columns:.7fr 1.3fr;}}
+.faq-intro{position:sticky;top:calc(var(--nav-h) + 20px);}
+.faq-intro h2{font-size:clamp(2rem,4.6vw,3rem);}
+.faq-intro p{color:var(--muted);margin-top:16px;}
+.faq-intro .btn{margin-top:24px;}
+.faq-list{display:flex;flex-direction:column;gap:12px;}
+.faq-item{border:1px solid var(--line-soft);border-radius:16px;background:var(--cream);overflow:hidden;transition:box-shadow .3s,border-color .3s;}
+.faq-item[open]{box-shadow:var(--shadow-sm);border-color:var(--line);}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:22px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-weight:600;font-size:1.05rem;color:var(--forest);
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item .chev{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--white);border:1px solid var(--line-soft);transition:transform .3s,background .3s;}
+.faq-item .chev svg{width:15px;height:15px;stroke:var(--forest);}
+.faq-item[open] .chev{transform:rotate(180deg);background:var(--gold);}
+.faq-item[open] .chev svg{stroke:var(--forest-deep);}
+.faq-answer{padding:0 24px 24px;color:var(--muted);font-size:.96rem;line-height:1.7;}
+.faq-answer p{max-width:60ch;}
+
+/* ============================================================
+   Location / Hours / Contact
+   ============================================================ */
+.location{background:var(--cream);}
+.location .wrap{display:grid;gap:clamp(28px,4vw,44px);align-items:stretch;}
+@media (min-width:960px){.location .wrap{grid-template-columns:1fr 1.15fr;}}
+
+.info-card{background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius-lg);padding:clamp(26px,4vw,40px);box-shadow:var(--shadow-md);}
+.info-card h3{font-size:1.9rem;margin-bottom:6px;}
+.info-card .addr{color:var(--muted);font-size:.98rem;margin-bottom:24px;display:flex;gap:11px;}
+.info-card .addr svg{width:20px;height:20px;stroke:var(--terracotta);flex:none;margin-top:2px;}
+.hours-table{width:100%;border-collapse:collapse;margin-bottom:26px;}
+.hours-table td{padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:.94rem;}
+.hours-table td:first-child{color:var(--ink);font-weight:500;}
+.hours-table td:last-child{text-align:right;color:var(--muted);}
+.hours-table tr.today td{color:var(--forest);font-weight:700;}
+.hours-table tr.today td:last-child{color:var(--forest);}
+.hours-table .open-pill{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--forest-deep);background:var(--gold-soft);padding:2px 8px;border-radius:100px;margin-left:8px;}
+.info-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.info-actions .btn{flex:1;min-width:180px;}
+
+.map-card{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--line-soft);min-height:340px;position:relative;background:var(--white);}
+.map-card iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.15) contrast(1.02);}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--muted);padding:30px;background:repeating-linear-gradient(45deg,#f3efe7,#f3efe7 16px,#efeae0 16px,#efeae0 32px);}
+.map-fallback svg{width:40px;height:40px;stroke:var(--terracotta);}
+.map-fallback b{color:var(--forest);font-family:var(--ff-display);font-size:1.4rem;}
+.map-fallback small{max-width:36ch;font-size:.82rem;}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer{background:var(--forest-deep);color:rgba(251,249,245,.72);padding-block:clamp(52px,7vw,80px) 0;}
+.footer-grid{display:grid;gap:40px;grid-template-columns:1fr;}
+@media (min-width:720px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr;}}
+.footer-brand .brand .name b{color:var(--cream);}
+.footer-brand p{margin-top:18px;font-size:.92rem;max-width:38ch;}
+.footer-social{display:flex;gap:10px;margin-top:22px;}
+.footer-social a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(251,249,245,.06);border:1px solid rgba(230,168,85,.2);transition:background .25s,transform .25s;}
+.footer-social a:hover{background:var(--gold);transform:translateY(-3px);}
+.footer-social a:hover svg{stroke:var(--forest-deep);}
+.footer-social svg{width:19px;height:19px;stroke:var(--gold);}
+.footer-col h5{font-family:var(--ff-body);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;font-weight:700;}
+.footer-col a,.footer-col li{display:block;font-size:.92rem;padding:6px 0;color:rgba(251,249,245,.72);transition:color .2s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-contact li{display:flex;gap:10px;align-items:flex-start;}
+.footer-contact svg{width:16px;height:16px;stroke:var(--gold);flex:none;margin-top:5px;}
+.footer-bottom{border-top:1px solid rgba(251,249,245,.1);margin-top:52px;padding-block:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:.82rem;}
+.footer-bottom a{border-bottom:1px solid transparent;}
+.footer-bottom a:hover{border-color:var(--gold);}
+
+/* ============================================================
+   Sticky mobile bottom bar
+   ============================================================ */
+.mobile-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,249,245,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -8px 30px -18px rgba(20,32,25,.4);
+}
+.mobile-bar .btn{flex:1;padding:14px 12px;font-size:.92rem;}
+@media (max-width:768px){.mobile-bar{display:flex;}body{padding-bottom:74px;}}
+
+/* ============================================================
+   Reserve modal (WhatsApp)
+   ============================================================ */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}
+.modal.open{opacity:1;visibility:visible;}
+.modal .backdrop{position:absolute;inset:0;background:rgba(20,32,25,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.modal .dialog{
+  position:relative;width:min(460px,100%);background:var(--cream);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);padding:clamp(26px,5vw,38px);
+  transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.6,.05,.2,1);
+  max-height:92vh;overflow:auto;
+}
+.modal.open .dialog{transform:none;}
+.modal .close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--white);box-shadow:var(--shadow-sm);display:grid;place-items:center;}
+.modal .close svg{width:18px;height:18px;stroke:var(--forest);}
+.modal .m-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(230,168,85,.16);margin-bottom:18px;}
+.modal .m-ic svg{width:28px;height:28px;stroke:var(--terracotta);}
+.modal h3{font-size:1.9rem;}
+.modal .sub{color:var(--muted);font-size:.94rem;margin:8px 0 22px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--forest);margin-bottom:7px;}
+.field input,.field select{
+  width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--white);font-family:inherit;font-size:.96rem;color:var(--ink);transition:border-color .2s;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--terracotta);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.modal .btn{width:100%;margin-top:8px;background:#25D366;color:#fff;box-shadow:0 10px 24px -12px rgba(37,211,102,.8);}
+.modal .btn:hover{background:#1eb457;}
+.modal .fineprint{text-align:center;font-size:.76rem;color:var(--muted);margin-top:14px;}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* desktop nav visibility */
+@media (min-width:1000px){
+  .nav-links{display:flex;}
+  .header-cta{display:inline-flex;}
+  .nav-toggle{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ ANNOUNCEMENT BAR ============================ -->
+<div class="announce" role="region" aria-label="Opening hours and contact">
+  <div class="wrap">
+    <span class="status"><span class="dot" aria-hidden="true"></span>
+      <span class="hours"><b>Open Today:</b> 11:00&nbsp;AM – 10:30&nbsp;PM</span>
+    </span>
+    <span class="sep" aria-hidden="true">•</span>
+    <a class="tel" href="tel:+919999999999">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+      +91 99999 99999
+    </a>
+  </div>
+</div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Halo Garden Cafe home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2.5.5 6.4-2 8.6a7 7 0 0 1-6 9.4Z"/><path d="M2 21c0-3 1.8-5.4 4.5-6.8"/></svg>
+      </span>
+      <span class="name"><b>Halo Garden</b><span>Cafe · Mangaluru</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#menu">Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+    </nav>
+
+    <button class="btn btn-primary header-cta" data-reserve>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+      Reserve Table
+    </button>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="panel" aria-label="Mobile">
+    <a href="#menu" data-close>Menu <span>&rarr;</span></a>
+    <a href="#about" data-close>About Us <span>&rarr;</span></a>
+    <a href="#gallery" data-close>Gallery <span>&rarr;</span></a>
+    <a href="#reviews" data-close>Reviews <span>&rarr;</span></a>
+    <a href="#location" data-close>Location <span>&rarr;</span></a>
+    <button class="btn btn-primary" data-reserve data-close>Reserve Table</button>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy reveal">
+      <span class="hero-badge">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>
+        Specialty coffee · Garden dining · Golden-hour glow
+      </span>
+      <h1>A Green Sanctuary for <span class="accent">Coffee, Cuisine</span> &amp; Conversation in Mangaluru</h1>
+      <p class="lede">Escape the city bustle and enjoy handcrafted specialty coffee, gourmet continental bites, and refreshing mocktails beneath garden foliage.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid btn-lg" href="#menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Explore Menu
+        </a>
+        <button class="btn btn-ghost btn-lg" data-reserve>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-3.9a8.4 8.4 0 1 1 16-4.6Z"/></svg>
+          Reserve Table
+        </button>
+      </div>
+      <div class="hero-meta">
+        <div class="stat"><b>Open-air</b><span>Garden terrace seating</span></div>
+        <div class="stat"><b>7 days</b><span>11 AM – 10:30 PM</span></div>
+        <div class="stat"><b>Pet-friendly</b><span>Lawn welcomes companions</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-frame">
+        <!-- Photo: licensed free-to-use stock (Unsplash). Swap for the cafe's own hero image. -->
+        <img src="https://images.unsplash.com/photo-1743793054689-371922dbd114?fm=jpg&amp;q=70&amp;w=1300&amp;auto=format&amp;fit=crop" alt="Warm evening light over a leafy garden restaurant terrace" loading="eager" fetchpriority="high" decoding="async" />
+      </div>
+
+      <div class="hero-float a" aria-hidden="true">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></span>
+        <div><small>House pour</small><b>Single-origin espresso</b></div>
+      </div>
+      <div class="hero-float b" aria-hidden="true">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2.5.5 6.4-2 8.6a7 7 0 0 1-6 9.4Z"/></svg></span>
+        <div><small>Every evening</small><b>Fairy-light garden glow</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TRUST BAR ============================ -->
+<section class="trust">
+  <div class="grid">
+    <div class="cell reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/><path d="M8 9h.01M16 9h.01"/></svg></span>
+      <h4>Open-Air Garden Seating</h4>
+      <p>Dine under the canopy, surrounded by living greenery.</p>
+    </div>
+    <div class="cell reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></span>
+      <h4>Specialty Espresso Brews</h4>
+      <p>Single-origin beans pulled fresh by trained baristas.</p>
+    </div>
+    <div class="cell reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="6.5" cy="14.5" r="2.5"/><path d="M9 22c-4 0-7-3-7-7 0-2 2-3 4-3s4 2 6 2 4-2 6-2 4 1 4 3c0 4-3 7-7 7Z"/></svg></span>
+      <h4>Pet-Friendly Lawn</h4>
+      <p>A shaded lawn where your companions are always welcome.</p>
+    </div>
+    <div class="cell reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v6a4 4 0 0 1-8 0V2M4 8v14M20 2c-2 0-4 2-4 6s2 5 4 5 4-1 4-5-2-6-4-6ZM20 13v9"/></svg></span>
+      <h4>Artisanal Kitchen</h4>
+      <p>Continental plates crafted in-house from seasonal produce.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MENU ============================ -->
+<section class="menu section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">The Table</span>
+      <h2>Menu Highlights</h2>
+      <p>A rotating selection from our kitchen and bar — prices shown in&nbsp;₹ are editable placeholders for your live menu.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Menu categories">
+      <button class="tab" role="tab" aria-selected="true"  aria-controls="tab-coffee"   id="t-coffee">Coffee &amp; Drinks</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-snacks"   id="t-snacks">Continental Snacks</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-mains"    id="t-mains">Gourmet Mains</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="tab-desserts" id="t-desserts">Desserts</button>
+    </div>
+
+    <!-- COFFEE -->
+    <div class="menu-panel active" id="tab-coffee" role="tabpanel" aria-labelledby="t-coffee">
+      <div class="menu-grid">
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/></svg></span>
+          <div class="body"><div class="row"><h4>Garden Halo Latte</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Double-shot espresso, steamed milk and a whisper of honeyed cardamom.</p><span class="tag">Signature</span></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg></span>
+          <div class="body"><div class="row"><h4>Single-Origin Pour-Over</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Hand-brewed filter coffee highlighting a rotating estate bean.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 7a5 5 0 0 1-10 0Z"/><path d="M12 15v6M8 21h8"/></svg></span>
+          <div class="body"><div class="row"><h4>Iced Coconut Cold Brew</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Slow-steeped 18 hours, finished with tender coconut cream.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M7 12l-1 9h12l-1-9M9 12V6a3 3 0 0 1 6 0v6"/></svg></span>
+          <div class="body"><div class="row"><h4>Kokum &amp; Basil Mocktail</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Coastal kokum, muddled basil and soda over crushed ice.</p><span class="tag">Refresher</span></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4a8 8 0 0 1-16 0Z"/><path d="M12 12v6M8 18h8"/></svg></span>
+          <div class="body"><div class="row"><h4>Rose Matcha Cloud</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Ceremonial matcha layered over rose-infused chilled milk.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></span>
+          <div class="body"><div class="row"><h4>Spiced Filter Cappuccino</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>South-Indian filter decoction, foamed milk, warm spice dust.</p></div></article>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-panel" id="tab-snacks" role="tabpanel" aria-labelledby="t-snacks" hidden>
+      <div class="menu-grid">
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18l-2 8H5Z"/><path d="M12 11V4M8 7h8"/></svg></span>
+          <div class="body"><div class="row"><h4>Truffle Garden Fries</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Crisp shoestring fries tossed in truffle oil and parmesan.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 12h18"/></svg></span>
+          <div class="body"><div class="row"><h4>Bruschetta Trio</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Toasted sourdough with tomato-basil, mushroom and pesto.</p><span class="tag">Veg</span></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span>
+          <div class="body"><div class="row"><h4>Peri-Peri Paneer Skewers</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Char-grilled paneer and peppers with a smoky peri glaze.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0Z"/><path d="M2 13h20M7 17h10"/></svg></span>
+          <div class="body"><div class="row"><h4>Loaded Nacho Garden</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>House corn chips, cheddar, jalapeño, salsa and sour cream.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v4H4zM4 14h16v4H4z"/></svg></span>
+          <div class="body"><div class="row"><h4>Herb Focaccia &amp; Dips</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Rosemary focaccia with hummus and sun-dried tomato tapenade.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7Z"/></svg></span>
+          <div class="body"><div class="row"><h4>Crispy Corn Kernels</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Golden fried sweet corn tossed with chilli and curry leaf.</p></div></article>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div class="menu-panel" id="tab-mains" role="tabpanel" aria-labelledby="t-mains" hidden>
+      <div class="menu-grid">
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10l6 4M15 10l-6 4"/></svg></span>
+          <div class="body"><div class="row"><h4>Wild Mushroom Risotto</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Creamy arborio, forest mushrooms, parmesan and thyme.</p><span class="tag">Chef's pick</span></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v3a8 8 0 0 1-16 0Z"/><path d="M6 21h12"/></svg></span>
+          <div class="body"><div class="row"><h4>Penne al Arrabbiata</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Al-dente penne in a spicy garlic-tomato sugo with basil.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <div class="body"><div class="row"><h4>Coastal Grilled Fish</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Line-caught fillet, lemon-butter, seasonal garden greens.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 18 0Z"/><path d="M3 12v3a9 9 0 0 0 18 0v-3"/></svg></span>
+          <div class="body"><div class="row"><h4>Garden Buddha Bowl</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Quinoa, roasted veg, avocado, chickpeas and tahini drizzle.</p><span class="tag">Vegan</span></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></span>
+          <div class="body"><div class="row"><h4>Smoky BBQ Chicken Steak</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Grilled chicken, barbeque glaze, herb mash and slaw.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 9v6l9 6 9-6V9Z"/></svg></span>
+          <div class="body"><div class="row"><h4>Margherita Garden Pizza</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Wood-fired thin crust, San-Marzano sauce, fresh mozzarella.</p></div></article>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-panel" id="tab-desserts" role="tabpanel" aria-labelledby="t-desserts" hidden>
+      <div class="menu-grid">
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M6 21V9h12v12M9 9V6a3 3 0 0 1 6 0v3"/></svg></span>
+          <div class="body"><div class="row"><h4>Molten Chocolate Halo</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Warm dark-chocolate lava cake with vanilla bean gelato.</p><span class="tag">Signature</span></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2 6H5Z"/><circle cx="12" cy="8" r="4"/></svg></span>
+          <div class="body"><div class="row"><h4>Tiramisu Jar</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Espresso-soaked layers, mascarpone cream, cocoa dusting.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10Z"/></svg></span>
+          <div class="body"><div class="row"><h4>Tender Coconut Panna Cotta</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Silky set cream with coastal tender coconut and palm sugar.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12l-1 9H7Z"/><path d="M9 11a3 3 0 0 1 6 0"/><path d="M12 4v4"/></svg></span>
+          <div class="body"><div class="row"><h4>Berry Cheesecake Slice</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Baked New-York cheesecake with a seasonal berry compote.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V7a4 4 0 0 1 8 0v14M6 21h12"/></svg></span>
+          <div class="body"><div class="row"><h4>Affogato al Espresso</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Vanilla gelato drowned in a shot of hot single-origin espresso.</p></div></article>
+        <article class="menu-item"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 2v4"/></svg></span>
+          <div class="body"><div class="row"><h4>Honey Fig Waffle</h4><span class="dots"></span><span class="price">₹ 000</span></div><p>Belgian waffle, caramelised figs, mascarpone and wild honey.</p></div></article>
+      </div>
+    </div>
+
+    <p class="menu-note reveal">Dietary preference? Our kitchen happily adapts most plates. <b>Ask your server for today's specials.</b></p>
+  </div>
+</section>
+
+<!-- ============================ STORY / ABOUT ============================ -->
+<section class="story section" id="about">
+  <div class="wrap">
+    <div class="story-visual reveal">
+      <div class="story-frame">
+        <!-- Photo: licensed free-to-use stock (Unsplash). Swap for a real interior/garden shot. -->
+        <img src="https://images.unsplash.com/photo-1692627806647-2ca49614fa44?fm=jpg&amp;q=70&amp;w=1000&amp;auto=format&amp;fit=crop" alt="A calm cafe corner surrounded by lush potted plants" loading="lazy" decoding="async" />
+      </div>
+      <div class="story-stamp" aria-hidden="true"><b>Est.</b><span>Mangaluru</span></div>
+    </div>
+
+    <div class="story-copy reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>A quiet garden, grown for good company</h2>
+      <p class="lede">We built Halo to be the calm green pause your day has been missing.</p>
+      <p>Tucked away from the coastal city's rush, Halo Garden Cafe began as a simple wish — to bring people back under open sky and living leaves. Every corner is planted, every table framed by foliage, so a coffee break feels like a small escape rather than a stop between errands.</p>
+      <p>Our kitchen and bar share one belief: honest ingredients, treated with care. Beans are sourced from estates we know, produce arrives seasonal, and as the sun dips, the garden fills with the warm halo of string lights that gave us our name.</p>
+      <ul class="story-values">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Locally sourced</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Made in-house</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Slow &amp; seasonal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GALLERY ============================ -->
+<section class="gallery section" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">A Look Around</span>
+      <h2>The Garden, Hour by Hour</h2>
+      <p>From bright leafy mornings to the golden glow of evening fairy lights.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <!-- Each tile is an editable illustration placeholder; swap the SVG for a real photo. -->
+      <figure class="g-card tall">
+        <img src="https://images.unsplash.com/photo-1760217460894-76dac2f9e7ed?fm=jpg&amp;q=70&amp;w=900&amp;auto=format&amp;fit=crop" alt="Warm string lights glowing over an outdoor setting at dusk" loading="lazy" decoding="async" />
+        <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Evening fairy lights</figcaption>
+      </figure>
+
+      <figure class="g-card">
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?fm=jpg&amp;q=70&amp;w=700&amp;auto=format&amp;fit=crop" alt="Heart latte art in a coffee cup, seen from above" loading="lazy" decoding="async" />
+        <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/></svg>Coffee art</figcaption>
+      </figure>
+
+      <figure class="g-card">
+        <img src="https://images.unsplash.com/photo-1624435683485-90888d2b88c0?fm=jpg&amp;q=70&amp;w=700&amp;auto=format&amp;fit=crop" alt="A chair beside a leafy green tree in soft daylight" loading="lazy" decoding="async" />
+        <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2.5.5 6.4-2 8.6a7 7 0 0 1-6 9.4Z"/></svg>Garden greenery</figcaption>
+      </figure>
+
+      <figure class="g-card wide">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?fm=jpg&amp;q=70&amp;w=1200&amp;auto=format&amp;fit=crop" alt="A carefully plated gourmet dish on a white plate" loading="lazy" decoding="async" />
+        <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="2"><path d="M8 2v8a3 3 0 0 1-6 0V2M4 10v12M20 2c-2 0-4 2-4 6s2 5 4 5V22"/></svg>Kitchen plating</figcaption>
+      </figure>
+
+      <figure class="g-card">
+        <img src="https://images.unsplash.com/photo-1653650175833-9fdcaed7411f?fm=jpg&amp;q=70&amp;w=700&amp;auto=format&amp;fit=crop" alt="A refreshing garnished drink in a tall glass" loading="lazy" decoding="async" />
+        <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="2"><path d="M5 3h14l-7 9v6M9 21h6"/></svg>Signature mocktails</figcaption>
+      </figure>
+
+      <figure class="g-card">
+        <img src="https://images.unsplash.com/photo-1677167159933-f0413a0611dd?fm=jpg&amp;q=70&amp;w=700&amp;auto=format&amp;fit=crop" alt="A garden patio with a table and chairs under a tree" loading="lazy" decoding="async" />
+        <figcaption><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="2"><path d="M4 21V10l8-6 8 6v11"/></svg>Open-air seating</figcaption>
+      </figure>
+    </div>
+    <p class="gallery-tag reveal">Photos shown are licensed free-to-use stock, for layout preview — replace each tile with your own cafe photography before launch.</p>
+  </div>
+</section>
+
+<!-- ============================ REVIEWS ============================ -->
+<section class="reviews section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow center">Kind Words</span>
+      <h2>Loved by Local Food Lovers</h2>
+      <p>A few sample testimonials in the style of Google reviews.</p>
+    </div>
+
+    <div class="review-grid">
+      <article class="review-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg></div>
+        <blockquote>“The garden seating is pure calm — we came for coffee and stayed till the lights came on. The latte is genuinely special.”</blockquote>
+        <div class="who"><span class="av">R</span><div><b>[Reviewer Name]</b><span>Placeholder review · Local Guide</span></div></div>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg></div>
+        <blockquote>“Brought our dog along and the staff were so warm about it. The continental platter and mocktails were the highlight of our weekend.”</blockquote>
+        <div class="who"><span class="av">A</span><div><b>[Reviewer Name]</b><span>Placeholder review · Google</span></div></div>
+      </article>
+
+      <article class="review-card reveal">
+        <div class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9Z"/></svg></div>
+        <blockquote>“Finally a spot in Mangaluru that feels like a getaway. Perfect for slow mornings and long chats. The risotto is a must-try.”</blockquote>
+        <div class="who"><span class="av">S</span><div><b>[Reviewer Name]</b><span>Placeholder review · Google</span></div></div>
+      </article>
+    </div>
+    <p class="review-disclaimer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Sample testimonials for layout only — replace with verified Google reviews before publishing.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="faq section" id="faq">
+  <div class="wrap">
+    <div class="faq-intro reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you might want to check before you visit the garden.</p>
+      <button class="btn btn-primary" data-reserve>Reserve a Table</button>
+    </div>
+
+    <div class="faq-list reveal">
+      <details class="faq-item" open>
+        <summary>Where exactly is Halo Garden Cafe located?<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer"><p>We're in [Area / Landmark], Mangaluru, Karnataka — the full address and a live map are in the Location section below. Look for the leafy garden entrance and warm string lights.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Is parking available?<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer"><p>Yes — [complimentary / valet / street] parking is available for [number] vehicles. On busy weekend evenings we recommend arriving a little early or booking ahead.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need a reservation?<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer"><p>Walk-ins are always welcome. For weekends, larger groups or a preferred garden table, tap “Reserve Table” to book instantly over WhatsApp and we'll confirm your slot.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Are pets allowed?<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer"><p>Absolutely. Our open lawn is pet-friendly, and well-behaved companions on a leash are welcome in the garden seating area. We'll happily bring a bowl of water for them too.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>What happens if it rains?<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer"><p>The coastal monsoon is no problem — we have covered and semi-covered seating so you can still enjoy the garden view while staying dry. During heavy rain we'll seat you in our sheltered section.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LOCATION ============================ -->
+<section class="location section" id="location">
+  <div class="wrap">
+    <div class="info-card reveal">
+      <span class="eyebrow">Visit Us</span>
+      <h3>Location &amp; Hours</h3>
+      <p class="addr">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        [Building / Shop No.], [Street / Road Name],<br>[Area / Locality], Mangaluru, Karnataka [PIN]
+      </p>
+
+      <table class="hours-table">
+        <tbody>
+          <tr class="today"><td>Today (Open)<span class="open-pill">Open now</span></td><td>11:00 AM – 10:30 PM</td></tr>
+          <tr><td>Monday – Thursday</td><td>11:00 AM – 10:30 PM</td></tr>
+          <tr><td>Friday – Saturday</td><td>11:00 AM – 11:00 PM</td></tr>
+          <tr><td>Sunday</td><td>09:00 AM – 10:30 PM</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-actions">
+        <a class="btn btn-solid" href="tel:+919999999999">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+          Click to Call
+        </a>
+        <a class="btn btn-primary" href="https://maps.google.com/?q=Halo+Garden+Cafe+Mangaluru" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20 3 22V6l6-2 6 2 6-2v16l-6 2-6-2Z"/><path d="M9 4v16M15 6v16"/></svg>
+          Get Directions
+        </a>
+      </div>
+    </div>
+
+    <div class="map-card reveal">
+      <!-- Replace the src below with your cafe's real Google Maps embed URL -->
+      <div class="map-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <b>Map embed goes here</b>
+        <small>Paste your Google Maps “Embed a map” iframe <code>src</code> into this container to show a live, interactive map of the cafe.</small>
+      </div>
+      <!--
+      <iframe title="Halo Garden Cafe location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="PASTE_GOOGLE_MAPS_EMBED_URL_HERE"></iframe>
+      -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#E6A855" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2.5.5 6.4-2 8.6a7 7 0 0 1-6 9.4Z"/><path d="M2 21c0-3 1.8-5.4 4.5-6.8"/></svg></span>
+          <span class="name"><b>Halo Garden</b><span>Cafe · Mangaluru</span></span>
+        </a>
+        <p>A green sanctuary for coffee, cuisine and conversation — handcrafted brews and continental plates beneath a warm garden glow.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-3.9a8.4 8.4 0 1 1 16-4.6Z"/><path d="M8.5 9.5c0 4 2 6 6 6"/></svg></a>
+          <a href="#" aria-label="Google"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <nav aria-label="Footer">
+          <a href="#menu">Menu</a>
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#location">Location</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h5>Reach Us</h5>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>[Street / Area],<br>Mangaluru, Karnataka [PIN]</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><a href="tel:+919999999999">+91 99999 99999</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:hello@halogardencafe.example">hello@halogardencafe.example</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Halo Garden Cafe, Mangaluru. All rights reserved.</span>
+      <span>Crafted with care · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!--
+  ============================================================
+  SEO / SCHEMA MARKUP PLACEHOLDER
+  Fill in the bracketed values and un-comment to enable rich results.
+  ============================================================
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Halo Garden Cafe",
+  "image": "[URL to a hero photo]",
+  "servesCuisine": ["Continental", "Coffee", "Desserts"],
+  "priceRange": "₹₹",
+  "telephone": "+91-99999-99999",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[Street / Area]",
+    "addressLocality": "Mangaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "[PIN]",
+    "addressCountry": "IN"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": "[LAT]", "longitude": "[LNG]" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "22:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "11:00", "closes": "23:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "22:30" }
+  ],
+  "url": "[Your website URL]"
+}
+</script>
+-->
+
+<!-- ============================ MOBILE STICKY BAR ============================ -->
+<div class="mobile-bar">
+  <button class="btn btn-primary" data-reserve>💬 WhatsApp Booking</button>
+  <a class="btn btn-solid" href="https://maps.google.com/?q=Halo+Garden+Cafe+Mangaluru" target="_blank" rel="noopener">📍 Get Directions</a>
+</div>
+
+<!-- ============================ RESERVE MODAL ============================ -->
+<div class="modal" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle" aria-hidden="true">
+  <div class="backdrop" data-close-modal></div>
+  <div class="dialog">
+    <button class="close" data-close-modal aria-label="Close reservation form"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="m-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-3.9a8.4 8.4 0 1 1 16-4.6Z"/></svg></span>
+    <h3 id="reserveTitle">Reserve your garden table</h3>
+    <p class="sub">Fill in a few details and we'll open WhatsApp with your booking message ready to send.</p>
+
+    <div class="field">
+      <label for="rName">Your name</label>
+      <input id="rName" type="text" placeholder="e.g. Aditi Rao" autocomplete="name" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="rGuests">Guests</label>
+        <select id="rGuests">
+          <option>1 guest</option><option selected>2 guests</option><option>3 guests</option>
+          <option>4 guests</option><option>5 guests</option><option>6+ guests</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rDate">Date</label>
+        <input id="rDate" type="date" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="rTime">Preferred time</label>
+      <input id="rTime" type="time" value="19:00" />
+    </div>
+
+    <button class="btn" id="sendWhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-3.9a8.4 8.4 0 1 1 16-4.6Z"/></svg>
+      Send booking on WhatsApp
+    </button>
+    <p class="fineprint">Opens WhatsApp to +91 99999 99999 — no details are stored on this page.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Footer year ---- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---- Header blur on scroll ---- */
+  var header = document.getElementById("header");
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  };
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* ---- Mobile menu ---- */
+  var toggle = document.getElementById("navToggle");
+  var setMenu = function(open){
+    document.body.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggle.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
+  document.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", function(){ setMenu(false); });
+  });
+
+  /* ---- Menu tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".menu-panel"));
+  function activate(tab){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+    panels.forEach(function(p){
+      var match = p.id === tab.getAttribute("aria-controls");
+      p.classList.toggle("active", match);
+      if (match) p.removeAttribute("hidden"); else p.setAttribute("hidden","");
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ activate(tab); });
+    tab.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var dir = e.key === "ArrowRight" ? 1 : -1;
+      var next = tabs[(i + dir + tabs.length) % tabs.length];
+      next.focus(); activate(next);
+    });
+  });
+
+  /* ---- Reserve modal ---- */
+  var modal = document.getElementById("reserveModal");
+  var lastFocused = null;
+  function openModal(){
+    lastFocused = document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    setMenu(false);
+    var d = document.getElementById("rDate");
+    if (d && !d.value) d.value = new Date().toISOString().split("T")[0];
+    setTimeout(function(){ document.getElementById("rName").focus(); }, 60);
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+    if (lastFocused) lastFocused.focus();
+  }
+  document.querySelectorAll("[data-reserve]").forEach(function(b){
+    b.addEventListener("click", openModal);
+  });
+  document.querySelectorAll("[data-close-modal]").forEach(function(b){
+    b.addEventListener("click", closeModal);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  /* ---- WhatsApp booking message ---- */
+  document.getElementById("sendWhatsApp").addEventListener("click", function(){
+    var phone = "919999999999"; // <-- editable: cafe WhatsApp number, country code, no "+"
+    var name = (document.getElementById("rName").value || "").trim() || "a guest";
+    var guests = document.getElementById("rGuests").value;
+    var date = document.getElementById("rDate").value || "[date]";
+    var time = document.getElementById("rTime").value || "[time]";
+    var msg = "Hello Halo Garden Cafe! I'd like to reserve a table.%0A%0A"
+            + "Name: " + encodeURIComponent(name) + "%0A"
+            + "Guests: " + encodeURIComponent(guests) + "%0A"
+            + "Date: " + encodeURIComponent(date) + "%0A"
+            + "Time: " + encodeURIComponent(time);
+    window.open("https://wa.me/" + phone + "?text=" + msg, "_blank", "noopener");
+  });
+
+  /* ---- Reveal on scroll ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold:0.12, rootMargin:"0px 0px -40px 0px" });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- Smooth-scroll offset for sticky header on nav clicks ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+})();
+</script>
+</body>
+</html>
